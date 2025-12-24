@@ -1,0 +1,102 @@
+<html>
+<head>
+  <title>Ujian Ganap</title>
+</head>
+<body>
+<script>
+
+	let j_t = 2;
+	let d_t = [];
+
+	let t_d = 0;
+	let t_p = 0;
+
+	for (let n = 1; n <= j_t; n++) {
+	console.log("=== Transaksi ke-" + n + " ===")
+
+	let j_b = prompt("Jenis Baju (Kaos / Kemeja / Jaket / Hoodie):")
+	let h_s = 0;
+
+	if (j_b === "Kaos") {
+    h_s = 30000;
+	} else if (j_b === "Kemeja") {
+    h_s = 50000;
+	} else if (j_b === "Jaket") {
+    h_s = 75000;
+	} else if (j_b === "Hoodie") {
+    h_s = 100000;
+	} else {
+    console.log("Tidak Valid");
+    continue;
+	}
+
+	let jumbel = parseInt(prompt("Jumlah baju yang dibeli:"));
+	let sesiPembelian = prompt("Sesi Beli (Pagi / Siang / Malam):");
+	
+	let t_h = h_s * jumbel;
+	let diskon = 0;
+//pagi
+	if (sesiPembelian === "Pagi" || sesiPembelian === "pagi") {
+
+    if (jumbel <= 10) {
+      diskon = 0;
+    } else if (jumbel >11 && jumbel <=20) {
+      diskon = (10 * h_s * 0.05) +
+               ((jumbel - 10) * h_s * 0.10);
+    } else {
+      diskon = (10 * h_s * 0.05) +
+               (10 * h_s * 0.12) +
+               ((jumbel - 20) * h_s * 0.22);
+    }
+//malam
+	} else if (sesiPembelian === "Malam" || sesiPembelian === "malam") {
+
+    if (jumbel <= 10) {
+      diskon = jumbel * h_s * 0.05;
+    } else if (jumbel >11 && jumbel <=20) {
+      diskon = (10 * h_s * 0.10) +
+               ((jumbel - 10) * h_s * 0.18);
+    } else {
+      diskon = (10 * h_s * 0.10) +
+               (10 * h_s * 0.18) +
+               ((jumbel - 20) * h_s * 0.25);
+    }
+//siang
+	} else {
+    diskon = 0;
+	}
+
+	let totalPembayaran = t_h - diskon;
+
+	d_t.push({
+		jenis: j_b,
+		harga: h_s,
+		jumlah: jumbel,
+		sesi: sesiPembelian,
+		totalHarga: t_h,
+		diskon: diskon,
+		totalBayar: totalPembayaran,
+  });
+
+  console.log("Jenis baju: " + j_b);
+  console.log("Harga satuan: " + h_s);
+  console.log("Jumlah baju dibeli: " + jumbel);
+  console.log("Sesi: " + sesiPembelian);
+  console.log("Total Harga: Rp " + t_h);
+  console.log("Diskon: Rp " + diskon);
+  console.log("Total Bayar: Rp " + totalBayar);
+  console.log("");
+
+  t_d += diskon;
+  t_p += totalBayar;
+}
+
+console.log("=== rekap akhir penjualan ===");
+console.log("Total Transaksi : " + d_t.length);
+console.log("Total Diskon    : Rp " + t_d);
+console.log("Total Pendapatan: Rp " + t_p);
+console.log("Rata-rata Pendapatan: Rp " + (t_p / d_t.length));
+
+</script>
+</body>
+</html>
